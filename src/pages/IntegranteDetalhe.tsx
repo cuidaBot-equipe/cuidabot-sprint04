@@ -1,68 +1,82 @@
 import { Link, useParams } from "react-router-dom";
-import { TEAM } from "../data/team";
+import Card from "@/components/Card";
+import { TEAM } from "@/data/team";
+
+function Badge({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-flex items-center rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-sky-900 ring-1 ring-slate-200">
+      {children}
+    </span>
+  );
+}
 
 export default function IntegranteDetalhe() {
-  const { rm } = useParams();
-  const member = TEAM.find((m) => m.rm === rm);
+  const { id } = useParams();
+  const member = TEAM.find((m) => String(m.id) === String(id));
 
   if (!member) {
     return (
-      <main className="mx-auto max-w-3xl px-4 py-10">
-        <section className="rounded-3xl bg-gradient-to-b from-sky-50 to-white p-8 ring-1 ring-slate-200 shadow-sm">
-          <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900">Integrante não encontrado</h1>
-          <p className="mt-2 text-slate-700">O integrante informado não existe ou foi movido.</p>
-          <Link to="/integrantes" className="mt-4 inline-block font-semibold text-sky-900 hover:underline">
+      <main className="mx-auto max-w-5xl px-4 py-10 space-y-6">
+        <Card title="Integrante não encontrado" subtitle="Verifique o link e tente novamente.">
+          <Link
+            to="/integrantes"
+            className="mt-3 inline-flex items-center rounded-lg border px-4 py-2 text-sm hover:bg-zinc-50"
+          >
             ← Voltar para Integrantes
           </Link>
-        </section>
+        </Card>
       </main>
     );
   }
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10 space-y-10">
-      <section className="rounded-3xl bg-gradient-to-b from-sky-50 to-white p-8 md:p-12 ring-1 ring-slate-200 shadow-sm">
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-sm font-semibold text-sky-900 ring-1 ring-slate-200">
-          Perfil de integrante
-        </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900">
-          {member.nome}
-        </h1>
-        <p className="mt-2 text-slate-700">RM {member.rm} · Turma 1TDSR</p>
-
-        <Link to="/integrantes" className="mt-6 inline-flex items-center gap-1 font-semibold text-sky-900 hover:underline">
-          ← Voltar para Integrantes
-        </Link>
-      </section>
-
-      <section className="grid gap-8 md:grid-cols-2">
-        <div className="overflow-hidden rounded-2xl ring-1 ring-slate-200 bg-white shadow-sm">
-          <img
-            src={member.foto}
-            alt={`Foto de ${member.nome}`}
-            className="h-full w-full object-cover"
-            style={{ maxHeight: 520 }}
-          />
+      <section className="rounded-3xl bg-gradient-to-b from-sky-50 to-white p-6 md:p-8 ring-1 ring-slate-200 shadow-sm">
+        <div className="mb-3 flex items-center gap-2 text-sm">
+          <Link to="/integrantes" className="text-sky-900 hover:underline">
+            ← Voltar
+          </Link>
+          <span className="text-zinc-400">/</span>
+          <span className="text-zinc-600">Perfil</span>
         </div>
 
-        <div className="space-y-4">
-          <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
-            <h2 className="text-xl font-extrabold text-slate-900">Sobre</h2>
-            <p className="mt-2 text-slate-700 leading-relaxed">{member.bio}</p>
-          </div>
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          <Badge>👤 Integrante</Badge>
+          <Badge>🎯 CuidaBot</Badge>
+        </div>
 
-          <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
-            <h3 className="text-lg font-extrabold text-slate-900">Links</h3>
-            <div className="mt-3 flex items-center gap-3">
+        <div className="flex flex-col items-start gap-6 md:flex-row md:items-center">
+          {member.foto ? (
+            <img
+              src={member.foto}
+              alt={member.nome}
+              className="h-28 w-28 rounded-2xl border object-cover"
+              loading="lazy"
+            />
+          ) : (
+            <div className="h-28 w-28 rounded-2xl border grid place-content-center text-sm text-gray-500">
+              sem foto
+            </div>
+          )}
+
+          <div className="space-y-1">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+              {member.nome}
+            </h1>
+            <p className="text-sm font-medium text-sky-900/90">RM: {member.rm}</p>
+            {member.bio && (
+              <p className="max-w-3xl text-slate-700">{member.bio}</p>
+            )}
+
+            <div className="pt-2 flex flex-wrap gap-2">
               {member.gh && (
                 <a
                   href={member.gh}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full ring-1 ring-slate-200 hover:bg-slate-50"
-                  aria-label={`GitHub de ${member.nome}`}
+                  className="inline-flex items-center rounded-lg border px-3 py-1.5 text-sm hover:bg-zinc-50"
                 >
-                  <img src="/img/icone-github.png" className="h-5 w-5" alt="" />
+                  GitHub
                 </a>
               )}
               {member.li && (
@@ -70,15 +84,44 @@ export default function IntegranteDetalhe() {
                   href={member.li}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full ring-1 ring-slate-200 hover:bg-slate-50"
-                  aria-label={`LinkedIn de ${member.nome}`}
+                  className="inline-flex items-center rounded-lg border px-3 py-1.5 text-sm hover:bg-zinc-50"
                 >
-                  <img src="/img/icone-linkedin.jpg" className="h-5 w-5 rounded-sm" alt="" />
+                  LinkedIn
                 </a>
               )}
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="grid gap-6 md:grid-cols-2">
+        <Card title="Sobre" subtitle="Responsabilidades no projeto">
+          <p className="text-sm text-slate-700">
+            Este integrante participa ativamente da solução CuidaBot, colaborando com
+            planejamento, implementação e melhorias contínuas seguindo boas práticas
+            de usabilidade e acessibilidade.
+          </p>
+        </Card>
+
+        <Card title="Contato" subtitle="Canais profissionais">
+          <ul className="text-sm space-y-2">
+            {member.gh && (
+              <li>
+                <a className="text-sky-900 hover:underline" href={member.gh} target="_blank" rel="noreferrer">
+                  GitHub — {member.nome}
+                </a>
+              </li>
+            )}
+            {member.li && (
+              <li>
+                <a className="text-sky-900 hover:underline" href={member.li} target="_blank" rel="noreferrer">
+                  LinkedIn — {member.nome}
+                </a>
+              </li>
+            )}
+            {!member.gh && !member.li && <li className="text-zinc-500">Sem links cadastrados.</li>}
+          </ul>
+        </Card>
       </section>
     </main>
   );

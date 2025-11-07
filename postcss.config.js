@@ -1,8 +1,6 @@
-// postcss.config.js
-// Configuração usada para processar estilos com Tailwind e Autoprefixer
+// postcss.config.js (Tailwind v4)
 export default {
   plugins: {
-    "@tailwindcss/postcss": {},
-    autoprefixer: {},
+    '@tailwindcss/postcss': {},
   },
 };

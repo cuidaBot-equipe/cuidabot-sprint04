@@ -2,185 +2,175 @@ import { Link } from "react-router-dom";
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10 space-y-14">
-      <section className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_0%_0%,#e0f2fe_0%,transparent_60%),radial-gradient(50%_50%_at_100%_0%,#dbeafe_0%,transparent_55%)]"
-        />
-        <div className="relative p-8 md:p-12">
-          <div className="max-w-3xl space-y-5">
-            <p className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50/70 px-3 py-1 text-sm font-medium text-sky-900">
-              🎯 Foco no paciente <span className="text-slate-400">•</span> Inclusão digital
-            </p>
-            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900">
-              CuidaBot - Assistente digital do Hospital das Clínicas
-            </h1>
-            <p className="text-lg md:text-xl text-slate-700 leading-relaxed">
-              Orientação clara para consultas, exames e dúvidas. Uma experiência
-              simples, acessível e segura para quem precisa de autonomia no uso de serviços
-              de saúde.
-            </p>
+    <main className="mx-auto max-w-6xl px-4 py-10 space-y-12">
+      {/* HERO */}
+      <section className="rounded-3xl bg-gradient-to-b from-sky-50 to-white p-8 md:p-12 ring-1 ring-slate-200 shadow-sm">
+        <div className="mb-6 flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-sm font-semibold text-sky-900 ring-1 ring-slate-200">
+            🩺 Foco no paciente
+          </span>
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-sm font-semibold text-sky-900 ring-1 ring-slate-200">
+            ♿ Inclusão digital
+          </span>
+        </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link
-                to="/solucao"
-                className="inline-flex items-center gap-2 rounded-xl bg-sky-900 px-6 py-3 text-white font-semibold shadow hover:bg-sky-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700"
-              >
-                Conhecer a solução <span aria-hidden>→</span>
-              </Link>
-              <Link
-                to="/contato"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-900 hover:bg-slate-50"
-              >
-                Falar com a equipe
-              </Link>
-            </div>
-          </div>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900">
+          CuidaBot — Assistente digital do Hospital das Clínicas
+        </h1>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {[
-              { n: "100%", l: "Sem dependência de frameworks externos" },
-              { n: "A11y", l: "Alto contraste, fonte legível e leitura por voz" },
-              { n: "SPA", l: "Navegação fluida (React + Vite + TypeScript)" },
-            ].map((k) => (
-              <div
-                key={k.n}
-                className="rounded-2xl border border-slate-200 bg-white/70 p-5 text-center shadow-sm"
-              >
-                <div className="text-2xl font-extrabold text-slate-900">{k.n}</div>
-                <p className="mt-1 text-slate-600 text-sm">{k.l}</p>
-              </div>
-            ))}
-          </div>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-700">
+          Orientação clara para consultas, exames e dúvidas. Uma experiência simples,
+          acessível e segura para quem precisa de autonomia no uso de serviços de saúde.
+        </p>
+
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Link
+            to="/sobre"
+            className="inline-flex items-center justify-center rounded-2xl bg-sky-900 px-6 py-3 font-semibold text-white shadow hover:bg-sky-800"
+          >
+            Conhecer a solução →
+          </Link>
+          <Link
+            to="/contato"
+            className="inline-flex items-center justify-center rounded-2xl bg-white px-6 py-3 font-semibold text-sky-900 ring-1 ring-slate-200 hover:bg-slate-50"
+          >
+            Falar com a equipe
+          </Link>
         </div>
       </section>
 
-      <section className="space-y-6">
-        <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900">
-          O que o CuidaBot entrega
-        </h2>
-
-        <div className="grid gap-6 md:grid-cols-2">
-          {[
-            {
-              icon: "🧭",
-              title: "Navegação guiada",
-              desc:
-                "Fluxos passo a passo, linguagem clara e ícones objetivos para reduzir atrito e dúvidas.",
-            },
-            {
-              icon: "📅",
-              title: "Agendamentos descomplicados",
-              desc:
-                "Orientação prática para consultas e exames, com checagens e lembretes pós-alta.",
-            },
-            {
-              icon: "♿",
-              title: "Acessibilidade de ponta",
-              desc:
-                "Alto contraste, tipografia legível, elementos maiores e suporte à leitura por voz.",
-            },
-            {
-              icon: "🔒",
-              title: "Confiança e foco",
-              desc:
-                "Conteúdo direto, sem distrações. Tudo pensado para a jornada do paciente.",
-            },
-          ].map((f) => (
-            <article
-              key={f.title}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-            >
-              <div className="text-2xl">{f.icon}</div>
-              <h3 className="mt-2 text-xl font-bold text-slate-900">{f.title}</h3>
-              <p className="mt-1 text-slate-700 leading-relaxed">{f.desc}</p>
-            </article>
-          ))}
+      {/* 3 “pílulas” de destaque */}
+      <section className="grid gap-4 md:grid-cols-3">
+        <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
+          <h3 className="text-xl font-bold text-sky-900">100%</h3>
+          <p className="mt-2 text-slate-700">Sem dependência de frameworks externos</p>
+        </div>
+        <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
+          <h3 className="text-xl font-bold text-sky-900">A11y</h3>
+          <p className="mt-2 text-slate-700">Alto contraste, fonte legível e leitura por voz</p>
+        </div>
+        <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
+          <h3 className="text-xl font-bold text-sky-900">SPA</h3>
+          <p className="mt-2 text-slate-700">Navegação fluida (React + Vite + TypeScript)</p>
         </div>
       </section>
 
-      <section className="space-y-6">
-        <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900">
-          Como funciona
-        </h2>
-        <ol className="grid gap-4 md:grid-cols-4">
-          {[
-            { t: "Entenda o caminho", d: "O que fazer para marcar, consultar e acompanhar." },
-            { t: "Siga as etapas", d: "Passos curtos, feedbacks claros, menos erros." },
-            { t: "Tire dúvidas", d: "FAQ objetivo e acessível, sempre à mão." },
-            { t: "Receba lembretes", d: "Boas práticas e orientações pós-atendimento." },
-          ].map((s, i) => (
-            <li
-              key={s.t}
-              className="rounded-xl border border-slate-200 bg-sky-50/50 p-5 shadow-sm"
-            >
-              <p className="text-sm font-semibold text-sky-900">Passo {i + 1}</p>
-              <h3 className="mt-1 font-semibold text-slate-900">{s.t}</h3>
-              <p className="mt-1 text-slate-700">{s.d}</p>
-            </li>
-          ))}
-        </ol>
+      {/* O QUE ENTREGA */}
+      <section>
+        <header className="mb-4">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900">
+            O que o CuidaBot entrega
+          </h2>
+          <p className="mt-2 max-w-3xl text-slate-700">
+            Experiência clara, inclusiva e confiável — do agendamento às dúvidas do dia a dia.
+          </p>
+        </header>
+
+        <div className="grid gap-6 md:grid-cols-3">
+          <article className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
+            <h3 className="text-lg font-bold text-sky-900">Navegação guiada</h3>
+            <p className="mt-2 text-slate-700">
+              Fluxos passo a passo, linguagem clara e ícones objetivos para reduzir atrito.
+            </p>
+          </article>
+          <article className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
+            <h3 className="text-lg font-bold text-sky-900">Agendamentos descomplicados</h3>
+            <p className="mt-2 text-slate-700">
+              Orientação prática para consultas e exames, com checkagens e lembretes pós-alta.
+            </p>
+          </article>
+          <article className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
+            <h3 className="text-lg font-bold text-sky-900">Confiança e foco</h3>
+            <p className="mt-2 text-slate-700">
+              Conteúdo direto, sem distrações — pensado para a jornada do paciente.
+            </p>
+          </article>
+        </div>
       </section>
 
-      <section className="space-y-6">
-        <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900">Para quem é</h2>
-        <div className="grid gap-4 md:grid-cols-3">
+      {/* COMO FUNCIONA */}
+      <section>
+        <header className="mb-4">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900">Como funciona</h2>
+          <p className="mt-2 max-w-3xl text-slate-700">
+            Passos curtos, feedbacks claros e suporte a leitura por voz — menos erros, mais autonomia.
+          </p>
+        </header>
+
+        <div className="grid gap-6 md:grid-cols-4">
           {[
-            { t: "Pacientes", d: "Precisam de orientação simples e inclusiva." },
-            { t: "Acompanhantes", d: "Querem ajudar em agendamentos e lembretes." },
-            { t: "Equipe clínica", d: "Busca reduzir ruídos na comunicação diária." },
+            { t: "Passo 1", h: "Entenda o caminho", d: "O que fazer para marcar, consultar e acompanhar." },
+            { t: "Passo 2", h: "Siga as etapas", d: "Passos curtos, confirmações e lembretes." },
+            { t: "Passo 3", h: "Tire dúvidas", d: "FAQ objetivo e acessível, sempre à mão." },
+            { t: "Passo 4", h: "Receba lembretes", d: "Boas práticas e orientações pós-atendimento." },
           ].map((c) => (
-            <div
-              key={c.t}
-              className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
-            >
-              <p className="font-semibold text-slate-900">{c.t}</p>
-              <p className="mt-1 text-slate-700">{c.d}</p>
+            <div key={c.h} className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
+              <p className="text-xs font-semibold text-sky-900">{c.t}</p>
+              <h3 className="mt-1 font-bold text-slate-900">{c.h}</h3>
+              <p className="mt-2 text-slate-700">{c.d}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
-        <blockquote className="space-y-3">
-          <p className="text-lg text-slate-800 leading-relaxed">
+      {/* PARA QUEM É */}
+      <section>
+        <header className="mb-4">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900">Para quem é</h2>
+        </header>
+
+        <div className="grid gap-6 md:grid-cols-3">
+          <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
+            <h3 className="font-bold text-sky-900">Pacientes</h3>
+            <p className="mt-2 text-slate-700">Precisam de orientação simples e inclusiva.</p>
+          </div>
+          <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
+            <h3 className="font-bold text-sky-900">Acompanhantes</h3>
+            <p className="mt-2 text-slate-700">Ajudam em agendamentos e lembretes.</p>
+          </div>
+          <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
+            <h3 className="font-bold text-sky-900">Equipe clínica</h3>
+            <p className="mt-2 text-slate-700">Busca reduzir ruídos na comunicação diária.</p>
+          </div>
+        </div>
+
+        <figure className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
+          <blockquote className="text-slate-800">
             “O CuidaBot reduz as incertezas do paciente e organiza a jornada de forma clara,
             especialmente para quem tem pouca familiaridade com tecnologia.”
-          </p>
-          <footer className="text-sm text-slate-600">
+          </blockquote>
+          <figcaption className="mt-2 text-sm text-slate-500">
             — Equipe de Desenvolvimento • Projeto acadêmico com rigor de produto
-          </footer>
-        </blockquote>
-      </section>
+          </figcaption>
+        </figure>
 
-      <section className="grid gap-6 md:grid-cols-2">
-        <article className="rounded-2xl border border-slate-200 bg-sky-50/60 p-6 shadow-sm">
-          <h3 className="text-xl font-extrabold text-slate-900">Dúvidas frequentes</h3>
-          <p className="mt-1 text-slate-700">
-            Como agendar? Onde acompanho? Preciso de preparo? Acesse respostas
-            rápidas e objetivas.
-          </p>
-          <Link
-            to="/faq"
-            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 font-semibold text-slate-900 hover:bg-slate-50"
-          >
-            Abrir FAQ
-          </Link>
-        </article>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
+            <h3 className="font-bold text-slate-900">Dúvidas frequentes</h3>
+            <p className="mt-2 text-slate-700">
+              Como agendar? Onde acompanho? Preciso de preparo? Acesse respostas rápidas e objetivas.
+            </p>
+            <Link
+              to="/faq"
+              className="mt-4 inline-flex items-center justify-center rounded-2xl bg-white px-4 py-2 font-semibold text-sky-900 ring-1 ring-slate-200 hover:bg-slate-50"
+            >
+              Abrir FAQ
+            </Link>
+          </div>
 
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h3 className="text-xl font-extrabold text-slate-900">Conheça os integrantes</h3>
-          <p className="mt-1 text-slate-700">
-            Veja quem criou o projeto, funções e contatos profissionais.
-          </p>
-          <Link
-            to="/integrantes"
-            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-sky-900 px-4 py-2 text-white font-semibold hover:bg-sky-800"
-          >
-            Ver time
-          </Link>
-        </article>
+          <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
+            <h3 className="font-bold text-slate-900">Conheça os integrantes</h3>
+            <p className="mt-2 text-slate-700">
+              Veja quem criou o projeto, funções e contatos profissionais.
+            </p>
+            <Link
+              to="/integrantes"
+              className="mt-4 inline-flex items-center justify-center rounded-2xl bg-sky-900 px-4 py-2 font-semibold text-white shadow hover:bg-sky-800"
+            >
+              Ver time
+            </Link>
+          </div>
+        </div>
       </section>
     </main>
   );

@@ -1,33 +1,15 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
-
+import App from "./App";
 import "./index.css";
 
-import Home from "./pages/Home";
-import Integrantes from "./pages/Integrantes";
-import IntegranteDetalhe from "./pages/IntegranteDetalhe";
-import FAQ from "./pages/FAQ";
-import Contato from "./pages/Contato";
-import Solucao from "./pages/Solucoes";
-import App from "./App"; 
+const el = document.getElementById("root");
+if (!el) {
+  throw new Error("Elemento #root não encontrado no index.html");
+}
 
-const router = createBrowserRouter([
-  {
-    element: <App />, 
-    children: [
-      { path: "/", element: <Home /> },
-      { path: "/integrantes", element: <Integrantes /> },
-      { path: "/integrantes/:rm", element: <IntegranteDetalhe /> },
-      { path: "/faq", element: <FAQ /> },
-      { path: "/contato", element: <Contato /> },
-      { path: "/solucao", element: <Solucao /> },
-    ],
-  },
-]);
-
-ReactDOM.createRoot(document.getElementById("root")!).render(
+ReactDOM.createRoot(el).render(
   <React.StrictMode>
-    <RouterProvider router={router} />
+    <App />
   </React.StrictMode>
 );

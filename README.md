@@ -1,19 +1,37 @@
-# CuidaBot — Sprint 03
+# CuidaBot — Sprint 04
 
-Repositório da Sprint 03 da disciplina **Front-End Design Engineering (FIAP)**.  
-Aplicação **SPA (Single Page Application)** desenvolvida com **React + Vite + TypeScript + TailwindCSS**, reestruturando as páginas da Sprint 02 com foco em **componentização, hooks, props e rotas (estáticas e dinâmicas)**.
+Aplicação desenvolvida para a disciplina Front-End Design Engineering — Sprint 04, utilizando:
 
-O **CuidaBot** é um assistente digital acessível e inteligente, voltado para ampliar a autonomia de pacientes no uso de serviços de saúde, promovendo **inclusão, usabilidade e acessibilidade**.
+✅ React + Vite + TypeScript
+✅ TailwindCSS
+✅ React Router DOM
+✅ Integração com a API Java (CRUD completo de Pacientes)
+✅ SPA totalmente responsiva
+✅ Deploy na Vercel + Versionamento no GitHub
+
+O CuidaBot é um assistente digital acessível voltado para apoiar pacientes, cuidadores e profissionais de saúde, promovendo usabilidade, inclusão e autonomia.
 
 ---
 ## 🚀 Tecnologias
 
-- React 18 + Vite  
-- TypeScript  
-- TailwindCSS v4  
-- React Router DOM (navegação SPA)  
-- React Hook Form (validação de formulários)  
-- Git/GitHub (versionamento e colaboração)
+--Front-end
+
+React 18
+Vite
+TypeScript
+TailwindCSS v4
+React Router DOM
+React Hook Form
+Fetch API
+Git/GitHub
+
+--Back-end (API Java)
+
+Java 21
+Spring Boot
+JPA / Hibernate
+H2 / MySQL (dependendo do professor)
+Endpoints REST para Pacientes (/pacientes CRUD)
 
 ---
 
@@ -29,46 +47,103 @@ O **CuidaBot** é um assistente digital acessível e inteligente, voltado para a
 
 ## 📁 Estrutura de Pastas
 
-```text
-frontend/sprint03/
-├─ public/
-│  └─ img/                 # Fotos e ícones (GitHub, LinkedIn, Email, FAQ)
-├─ src/
-│  ├─ assets/              # Ícones e imagens locais
-│  ├─ components/          # Componentes reutilizáveis (Header, Footer etc.)
-│  ├─ data/                # Arquivos de dados (ex.: team.ts)
-│  ├─ pages/               # Páginas (Home, FAQ, Contato, Integrantes, Solução)
-│  ├─ App.tsx              # Estrutura principal da SPA
-│  └─ main.tsx             # Bootstrap/Renderização React
-├─ tailwind.config.js      # Configuração do Tailwind
-├─ tsconfig.json           # Configuração do TypeScript
-└─ package.json            # Dependências e scripts
+src/
+├─ assets/
+│   └─ react.svg
+├─ components/
+│   ├─ Alert.tsx
+│   ├─ Badge.tsx
+│   ├─ Button.tsx
+│   ├─ Card.tsx
+│   ├─ Header.tsx
+│   ├─ Input.tsx
+│   ├─ PageHeader.tsx
+│   └─ SectionHeader.tsx
+├─ data/
+│   └─ team.ts
+├─ layout/
+│   ├─ Footer.tsx
+│   └─ MainLayout.tsx
+├─ pages/
+│   ├─ Home.tsx
+│   ├─ About.tsx
+│   ├─ Contato.tsx
+│   ├─ FAQ.tsx
+│   ├─ Integrantes.tsx
+│   ├─ IntegranteDetalhe.tsx
+│   ├─ Pacientes.tsx
+│   ├─ PacienteDetalhe.tsx
+│   ├─ PacienteForm.tsx
+│   └─ Solucoes.tsx
+├─ routes/
+│   └─ AppRoutes.tsx
+├─ services/
+│   ├─ apiClient.ts
+│   ├─ entityApi.ts
+│   └─ integrantes.ts
+├─ types/
+│   └─ domain.ts
+├─ App.tsx
+├─ main.tsx
+└─ index.css
 
 
-📌 Funcionalidades
+Principais Funcionalidades da Sprint 04
+✅ 1. CRUD COMPLETO DE PACIENTES (API Java)
 
- Estrutura em SPA
+Listagem
+Visualização individual
+Cadastro
+Edição
+Exclusão
+Validação de formulários
+Mensagens de erro/sucesso
+Navegação dinâmica (/pacientes/:id)
 
- Componentização de páginas e seções
+✅ 2. Rotas Estáticas e Dinâmicas (React Router DOM)
 
- Hooks React: useState, useEffect, useParams, useNavigate
+/ — Home
+/integrantes
+/integrantes/:id
+/faq
+/contato
+/solucao
+/pacientes
+/pacientes/novo
+/pacientes/:id
+/pacientes/:id/editar
 
- Props para dados dinâmicos
+✅ 3. Componentização
 
- Rotas estáticas e dinâmicas (React Router)
+Header, Footer
+Card
+Badge
+PageHeader
+SectionHeader
+Input
+Alert
 
- Responsividade com TailwindCSS
+✅ 4. Responsividade com TailwindCSS
 
- Formulário validado com React Hook Form
+Mobile → Tablet → Desktop
+Cards fluidos
+Header fixo
+Layout limpo e padronizado
 
- Ícones e imagens organizados em public/img
+✅ 5. Integração com API Java (Remota)
+
+GET /pacientes
+GET /pacientes/{id}
+POST /pacientes
+PUT /pacientes/{id}
+DELETE /pacientes/{id}
 
 
----
 
 ## 🔗 Links Importantes
 
 - [Repositório GitHub](https://github.com/cuidaBot-equipe/cuidabot-sprint03)  
+- [Deploy Vercel](https://github.com/cuidaBot-equipe/cuidabot-sprint03)  
 - [Vídeo de apresentação no YouTube](https://youtu.be/vwxfWtZjHIg?si=3W58cN66KdtQYcZV)
 
 

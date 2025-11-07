@@ -1,4 +1,14 @@
-export const TEAM = [
+import type { TeamMember } from "@/types/domain";
+
+function slugify(s: string) {
+  return s
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "") 
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+const RAW: Omit<TeamMember, "id">[] = [
   {
     nome: "Lorena Steinwascher",
     rm: "561712",
@@ -27,3 +37,5 @@ export const TEAM = [
     li: "https://www.linkedin.com/in/isabelly-romano-tempesta-85843b2b7/",
   },
 ];
+
+export const TEAM: TeamMember[] = RAW.map((m) => ({ id: slugify(m.nome), ...m }));

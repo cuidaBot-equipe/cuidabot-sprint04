@@ -1,145 +1,55 @@
-// src/pages/Contato.tsx
-import { useState } from "react";
 import { Link } from "react-router-dom";
+import SectionHeader from "@/components/SectionHeader";
+import Badge from "@/components/Badge";
+import Card from "@/components/Card";
 
 export default function Contato() {
-  const [enviando, setEnviando] = useState(false);
-  const [erro, setErro] = useState<string | null>(null);
-  const [ok, setOk] = useState(false);
-
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setErro(null);
-    setOk(false);
-
-    const data = new FormData(e.currentTarget);
-    const nome = String(data.get("nome") || "").trim();
-    const email = String(data.get("email") || "").trim();
-    const msg = String(data.get("mensagem") || "").trim();
-
-    if (!nome || !email || !msg) {
-      setErro("Preencha todos os campos.");
-      return;
-    }
-    if (!/^\S+@\S+\.\S+$/.test(email)) {
-      setErro("Informe um e-mail válido.");
-      return;
-    }
-
-    setEnviando(true);
-    setTimeout(() => {
-      setEnviando(false);
-      setOk(true);
-      (e.currentTarget as HTMLFormElement).reset();
-    }, 800);
-  }
-
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10 space-y-10">
-      <section className="rounded-3xl bg-gradient-to-b from-sky-50 to-white p-8 md:p-12 ring-1 ring-slate-200 shadow-sm">
-        <div className="mb-6 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-sm font-semibold text-sky-900 ring-1 ring-slate-200">
-            ✉️ Suporte ao usuário
-          </span>
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-sm font-semibold text-sky-900 ring-1 ring-slate-200">
-            ⏱️ Resposta rápida
-          </span>
-        </div>
+    <main className="mx-auto max-w-6xl px-4 py-8 space-y-8">
+      <SectionHeader
+        title="Fale com a equipe CuidaBot"
+        subtitle="Dúvidas, sugestões ou mais informações? Envie sua mensagem, retornamos rapidinho."
+        badges={
+          <>
+            <Badge>📩 Suporte ao usuário</Badge>
+            <Badge>⚡ Resposta rápida</Badge>
+          </>
+        }
+      />
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900">
-          Fale com a equipe CuidaBot
-        </h1>
+      <Card>
+        <form className="grid gap-4 max-w-xl">
+          <label className="grid gap-1">
+            <span className="text-sm font-medium text-slate-700">Nome completo</span>
+            <input className="rounded-xl border px-3 py-2" placeholder="Digite seu nome..." />
+          </label>
 
-        <p className="mt-3 max-w-3xl text-lg leading-relaxed text-slate-700">
-          Dúvidas, sugestões ou mais informações? Envie sua mensagem, retornamos rapidinho.
-        </p>
-      </section>
+          <label className="grid gap-1">
+            <span className="text-sm font-medium text-slate-700">E-mail</span>
+            <input className="rounded-xl border px-3 py-2" placeholder="email@exemplo.com" />
+          </label>
 
-      <section className="grid gap-6 md:grid-cols-3">
-        <div className="md:col-span-2 rounded-3xl bg-white p-6 md:p-8 ring-1 ring-slate-200 shadow-sm">
-          <form onSubmit={handleSubmit} noValidate className="space-y-5">
-            <div>
-              <label
-                htmlFor="nome"
-                className="block text-sm font-semibold text-slate-800"
-              >
-                Nome completo
-              </label>
-              <input
-                id="nome"
-                name="nome"
-                type="text"
-                placeholder="Digite seu nome"
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
-                required
-              />
-            </div>
+          <label className="grid gap-1">
+            <span className="text-sm font-medium text-slate-700">Mensagem</span>
+            <textarea className="rounded-xl border px-3 py-2 h-28" placeholder="Escreva sua mensagem..." />
+          </label>
 
-            <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-semibold text-slate-800"
-              >
-                E-mail
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="exemplo@email.com"
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
-                required
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="mensagem"
-                className="block text-sm font-semibold text-slate-800"
-              >
-                Mensagem
-              </label>
-              <textarea
-                id="mensagem"
-                name="mensagem"
-                rows={6}
-                placeholder="Escreva sua mensagem aqui..."
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
-                required
-              />
-            </div>
-
-            {erro && (
-              <p role="alert" className="text-sm font-medium text-red-700">
-                {erro}
-              </p>
-            )}
-            {ok && (
-              <p role="status" className="text-sm font-medium text-emerald-700">
-                Mensagem enviada com sucesso! Em breve entraremos em contato.
-              </p>
-            )}
-
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <button
-                type="submit"
-                disabled={enviando}
-                className="inline-flex w-full items-center justify-center rounded-2xl bg-sky-900 px-6 py-3 font-semibold text-white shadow hover:bg-sky-800 disabled:opacity-60 sm:w-auto"
-              >
-                {enviando ? "Enviando..." : "Enviar mensagem"}
-              </button>
-
-              <Link
-                to="/faq"
-                className="inline-flex w-full items-center justify-center rounded-2xl bg-white px-6 py-3 font-semibold text-sky-900 ring-1 ring-slate-200 hover:bg-slate-50 sm:w-auto"
-              >
-                Ver FAQ
-              </Link>
-            </div>
-          </form>
-        </div>
-
-      </section>
+          <div className="flex gap-3">
+            <button
+              className="rounded-2xl bg-sky-900 px-5 py-2 text-white font-semibold hover:bg-sky-800"
+              type="button"
+            >
+              Enviar mensagem
+            </button>
+            <Link
+              to="/faq"
+              className="rounded-2xl bg-white px-5 py-2 font-semibold text-sky-900 ring-1 ring-slate-200 hover:bg-slate-50"
+            >
+              Ver FAQ
+            </Link>
+          </div>
+        </form>
+      </Card>
     </main>
   );
 }

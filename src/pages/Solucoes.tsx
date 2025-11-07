@@ -1,3 +1,4 @@
+// src/pages/Solucoes.tsx
 import { Link } from "react-router-dom";
 
 export default function Solucoes() {
@@ -66,9 +67,7 @@ export default function Solucoes() {
 
       <section>
         <header className="mb-4">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900">
-            Como funciona na prática
-          </h2>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900">Como funciona na prática</h2>
           <p className="mt-2 max-w-3xl text-slate-700">
             A solução acompanha o usuário em momentos críticos e também no dia a dia,
             reduzindo dúvidas e fricções com orientações curtas e acionáveis.
@@ -83,21 +82,18 @@ export default function Solucoes() {
               confirmação ao final e instruções do que levar.
             </p>
           </div>
-
           <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
             <h3 className="font-bold text-sky-900">2) Pré-consulta simplificada</h3>
             <p className="mt-2 text-slate-700">
               Lembra de documentos, preparo necessário e como chegar, evitando atrasos e remarcações.
             </p>
           </div>
-
           <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
             <h3 className="font-bold text-sky-900">3) Orientações pós-alta</h3>
             <p className="mt-2 text-slate-700">
               Reforça cuidados, receitas e sinais de alerta de forma clara, com lembretes opcionais.
             </p>
           </div>
-
           <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
             <h3 className="font-bold text-sky-900">4) Dúvidas rápidas</h3>
             <p className="mt-2 text-slate-700">
@@ -120,7 +116,7 @@ export default function Solucoes() {
           <article className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
             <ul className="list-disc space-y-2 pl-5 text-slate-700">
               <li>React + Vite + TypeScript (SPA com rotas via <code>react-router</code>).</li>
-              <li>Estilização com TailwindCSS (v3/v4), sem frameworks extras.</li>
+              <li>Estilização com TailwindCSS, sem frameworks extras.</li>
               <li>Componentes reutilizáveis, tipagem e organização semântica.</li>
               <li>Formulário com validação simples e feedback ao usuário.</li>
             </ul>
@@ -129,42 +125,11 @@ export default function Solucoes() {
           <article className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
             <ul className="list-disc space-y-2 pl-5 text-slate-700">
               <li>Responsividade real (mobile, tablet e desktop).</li>
-              <li>Imagens otimizadas e <em>loading</em> diferido quando aplicável.</li>
-              <li>HTML semântico para SEO e tecnologias assistivas.</li>
+              <li>HTML semântico e acessível.</li>
+              <li>Imagens otimizadas sempre que aplicável.</li>
               <li>Arquitetura clara para evolução por sprints.</li>
             </ul>
           </article>
-        </div>
-      </section>
-
-      <section>
-        <header className="mb-4">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900">Acessibilidade</h2>
-          <p className="mt-2 max-w-3xl text-slate-700">
-            O CuidaBot nasce inclusivo. Do contraste ao espaçamento, tudo é pensado para leitura fácil
-            e navegação segura por diferentes perfis de usuário.
-          </p>
-        </header>
-
-        <div className="grid gap-6 md:grid-cols-3">
-          <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
-            <h3 className="font-bold text-sky-900">Contraste e tipografia</h3>
-            <p className="mt-2 text-slate-700">
-              Cores com bom contraste e hierarquia de títulos/parágrafos que evitam fadiga visual.
-            </p>
-          </div>
-          <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
-            <h3 className="font-bold text-sky-900">Leitura por voz</h3>
-            <p className="mt-2 text-slate-700">
-              Textos curtos e objetivos, facilitando a leitura em voz alta por ferramentas do sistema.
-            </p>
-          </div>
-          <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
-            <h3 className="font-bold text-sky-900">Navegação simples</h3>
-            <p className="mt-2 text-slate-700">
-              Fluxos claros, botões evidentes e linguagem amigável — sem ruído.
-            </p>
-          </div>
         </div>
       </section>
 

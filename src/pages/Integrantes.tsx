@@ -1,86 +1,114 @@
+// src/pages/Integrantes.tsx
+import { TEAM } from "@/data/team";
+import Card from "@/components/Card";
 import { Link } from "react-router-dom";
-import { TEAM } from "../data/team";
+
+// Pílula simples (badge) – sem dependências
+function Badge({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-flex items-center rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-sky-900 ring-1 ring-slate-200">
+      {children}
+    </span>
+  );
+}
 
 export default function Integrantes() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-10 space-y-10">
-      <section className="rounded-3xl bg-gradient-to-b from-sky-50 to-white p-8 md:p-12 ring-1 ring-slate-200 shadow-sm">
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-sm font-semibold text-sky-900 ring-1 ring-slate-200">
-          👥 Equipe 
+      {/* Cabeçalho no estilo Sprint 3 */}
+      <section className="rounded-3xl bg-gradient-to-b from-sky-50 to-white p-8 md:p-10 ring-1 ring-slate-200 shadow-sm">
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          <Badge>👩‍💻 Time</Badge>
+          <Badge>🎯 Foco em usabilidade</Badge>
+          <Badge>✨ Entrega contínua</Badge>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
           Equipe CuidaBot
         </h1>
 
-        <p className="mt-3 max-w-3xl text-lg leading-relaxed text-slate-700">
-          Time responsável pelo CuidaBot, com foco em usabilidade, acessibilidade e entrega
-          contínua. Construímos interfaces claras e inclusivas, guiadas por dados e boas
-          práticas de design.
+        <p className="mt-3 max-w-3xl text-slate-700">
+          Time responsável pelo CuidaBot, com foco em acessibilidade, usabilidade e entrega
+          contínua. Construímos interfaces claras e inclusivas, guiadas por dados e boas práticas
+          de design.
         </p>
       </section>
 
+      {/* Cards dos integrantes */}
       <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {TEAM.map((m) => (
-          <article
-            key={m.rm}
-            className="group overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm hover:shadow-md transition-shadow"
+          <Card
+            key={m.id}
+            className="h-full"
           >
-            <div className="aspect-[16/11] w-full overflow-hidden bg-slate-100">
-              <img
-                src={m.foto}
-                alt={`Foto de ${m.nome}`}
-                className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
-                loading="lazy"
-              />
-            </div>
-
-            <div className="p-5 space-y-2">
-              <h2 className="text-xl font-extrabold text-slate-900">{m.nome}</h2>
-              <p className="text-sm text-slate-600">RM {m.rm} · 1TDSR</p>
-              <p className="text-slate-700 leading-relaxed line-clamp-3">{m.bio}</p>
-
-              <div className="mt-3 flex items-center gap-3">
-                {m.gh && (
-                  <a
-                    href={m.gh}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full ring-1 ring-slate-200 hover:bg-slate-50"
-                    aria-label={`GitHub de ${m.nome}`}
-                  >
-                    <img src="/img/icone-github.png" alt="" className="h-5 w-5" />
-                  </a>
+            <div className="flex flex-col">
+              {/* Foto */}
+              <div className="mb-4">
+                {m.foto ? (
+                  <img
+                    src={m.foto}
+                    alt={m.nome}
+                    className="h-44 w-full rounded-xl object-cover border"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div className="h-44 w-full rounded-xl border grid place-content-center text-sm text-gray-500">
+                    sem foto
+                  </div>
                 )}
-                {m.li && (
-                  <a
-                    href={m.li}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full ring-1 ring-slate-200 hover:bg-slate-50"
-                    aria-label={`LinkedIn de ${m.nome}`}
-                  >
-                    <img src="/img/icone-linkedin.jpg" alt="" className="h-5 w-5 rounded-sm" />
-                  </a>
+              </div>
+
+              {/* Conteúdo */}
+              <div className="flex-1 space-y-2">
+                <div>
+                  <h3 className="text-lg font-semibold text-slate-900 leading-tight">
+                    {m.nome}
+                  </h3>
+                  <p className="text-xs font-medium text-sky-900/90">RM: {m.rm}</p>
+                </div>
+
+                {m.bio && (
+                  <p className="text-sm text-slate-700 line-clamp-3">
+                    {m.bio}
+                  </p>
                 )}
+              </div>
+
+              {/* Ações */}
+              <div className="mt-4 flex items-center justify-between gap-3">
+                <div className="flex gap-3 text-sm">
+                  {m.gh && (
+                    <a
+                      className="rounded-lg border px-3 py-1 hover:bg-zinc-50"
+                      href={m.gh}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      GitHub
+                    </a>
+                  )}
+                  {m.li && (
+                    <a
+                      className="rounded-lg border px-3 py-1 hover:bg-zinc-50"
+                      href={m.li}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      LinkedIn
+                    </a>
+                  )}
+                </div>
 
                 <Link
-                  to={`/integrantes/${m.rm}`}
-                  className="ml-auto inline-flex items-center gap-1 font-semibold text-sky-900 hover:underline"
+                  to={`/integrantes/${m.id}`}
+                  className="rounded-lg bg-sky-900 px-3 py-1 text-sm font-semibold text-white shadow hover:bg-sky-800"
                   aria-label={`Ver perfil de ${m.nome}`}
                 >
                   Ver perfil
-                  <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                    <path
-                      fillRule="evenodd"
-                      d="M10.293 3.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L13.586 10H4a1 1 0 110-2h9.586l-3.293-3.293a1 1 0 010-1.414z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
                 </Link>
               </div>
             </div>
-          </article>
+          </Card>
         ))}
       </section>
     </main>
