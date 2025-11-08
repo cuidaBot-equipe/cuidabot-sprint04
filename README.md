@@ -143,7 +143,7 @@ DELETE /pacientes/{id} <br>
 ## 🔗 Links Importantes
 
 - [Repositório GitHub](https://github.com/cuidaBot-equipe/cuidabot-sprint04)   <br>
-- [Deploy Vercel](https://github.com/cuidaBot-equipe/cuidabot-sprint03)   <br>
+- [Deploy Vercel](https://cuidabot-sprint04.vercel.app/)   <br>
 - [Vídeo de apresentação no YouTube](https://www.youtube.com/watch?v=3OLUy-opLgo) <br>
 
 
